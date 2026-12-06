@@ -12,6 +12,17 @@
   @apply animate-blurred-fade-in timeline-view animate-range-[cover_0%_cover_25%];
 }
 
+/* Hero name entrance: each word comes into focus from a stronger blur than animate-blurred-fade-in (5px), rising a
+   little. Played once on load, staggered per word with animate-delay-* (animate-word-in). */
+@theme {
+  --animate-word-in: word-in 0.9s ease-out both;
+
+  @keyframes word-in {
+    0% { opacity: 0; filter: blur(12px); transform: translateY(0.2em); }
+    100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+}
+
 /* Respect the OS "reduce motion" setting: no entrance animations, content is shown as is */
 @media (prefers-reduced-motion: reduce) {
   *,
