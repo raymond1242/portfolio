@@ -18,7 +18,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // data-scroll-behavior: Next drops `scroll-behavior: smooth` while it changes pages (/ ↔ /blog), so a page change
+    // lands at once instead of gliding down the new page. In-page anchors stay smooth.
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${inter.className} min-h-screen`}>
         {children}
         <Footer />

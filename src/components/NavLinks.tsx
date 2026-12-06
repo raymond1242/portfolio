@@ -1,7 +1,11 @@
 "use client"
 
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 
+// A link with a hash ("/#skills") is current while the home page section with that id ("skills") is in view. A link to
+// another page (/blog) has no section: it is current on that page only.
 export type NavItem = { href: string; label: string; desktopOnly?: boolean }
 
 // A section becomes current once its top passes this line, as a fraction of the viewport height from the top
@@ -17,17 +21,26 @@ type IndicatorBox = { x: number; y: number; w: number; h: number; visible: boole
 // Nav links with a scrollspy: the link of the section in view gets aria-current, and a single indicator slides to it
 // (a soft gray pill on desktop, an underline on mobile, where pill padding wouldn't fit beside the logo at 360px).
 // Other links only darken their text on hover, so the gray pill always means "current section".
+// On any other page (/blog) there is no scrollspy: the link to that page is current.
 // On mobile the nav shares one row with the logo: tighter gaps, and 12px text below 360px, keep it on one line at 320px.
 export default function NavLinks ({ items }: { items: NavItem[] }) {
-  // null until mounted, so a page reloaded mid-scroll doesn't flash "Home" as current before hydration
-  const [current, setCurrent] = useState<string | null>(null)
+  const pathname = usePathname()
+  const onHome = pathname === "/"
+  // On the home page, null until mounted, so a page reloaded mid-scroll doesn't flash "Home" as current before hydration
+  const [current, setCurrent] = useState<string | null>(() =>
+    onHome ? null : items.find((item) => item.href === pathname)?.href ?? null
+  )
   const [box, setBox] = useState<IndicatorBox | null>(null)
   const navRef = useRef<HTMLElement>(null)
   const currentRef = useRef(current)
 
   // Scrollspy
   useEffect(() => {
-    const hrefs = items.map((item) => item.href)
+    if (!onHome) return
+    const tracked = items.flatMap(({ href }) => {
+      const id = href.split("#")[1]
+      return id ? [{ href, id }] : []
+    })
     let frame = 0
     let lockedUntil = 0
     let unlockTimer: ReturnType<typeof setTimeout> | undefined
@@ -36,13 +49,13 @@ export default function NavLinks ({ items }: { items: NavItem[] }) {
       frame = 0
       if (performance.now() < lockedUntil) return
       const root = document.documentElement
-      let next = hrefs[0]
+      let next = tracked[0].href
       if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
         // At the very bottom the last section may never reach the line
-        next = hrefs[hrefs.length - 1]
+        next = tracked[tracked.length - 1].href
       } else {
-        for (const href of hrefs) {
-          const top = document.getElementById(href.slice(1))?.getBoundingClientRect().top
+        for (const { href, id } of tracked) {
+          const top = document.getElementById(id)?.getBoundingClientRect().top
           if (top !== undefined && top <= window.innerHeight * ACTIVE_LINE) next = href
         }
       }
@@ -52,11 +65,15 @@ export default function NavLinks ({ items }: { items: NavItem[] }) {
       if (!frame) frame = requestAnimationFrame(update)
     }
 
-    // Any link to a section (nav, logo, "View Projects") marks it current right away
+    // Any link to a section of this page (nav, logo, "View Projects") marks it current right away
     const onClick = (event: MouseEvent) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-      const href = (event.target as Element).closest("a")?.getAttribute("href")
-      if (!href || !hrefs.includes(href)) return
+      const link = (event.target as Element).closest("a")
+      if (!link?.href) return
+      const url = new URL(link.href)
+      if (url.origin !== location.origin || url.pathname !== location.pathname) return
+      const href = tracked.find(({ id }) => id === url.hash.slice(1))?.href
+      if (!href) return
       setCurrent(href)
       lockedUntil = performance.now() + CLICK_LOCK_MS
       clearTimeout(unlockTimer)
@@ -81,7 +98,7 @@ export default function NavLinks ({ items }: { items: NavItem[] }) {
       document.removeEventListener("click", onClick)
       interrupts.forEach((type) => window.removeEventListener(type, unlock))
     }
-  }, [items])
+  }, [items, onHome])
 
   // Measure the current link (before paint, so the indicator and the text color change in the same frame)
   const measure = () => {
@@ -133,7 +150,8 @@ export default function NavLinks ({ items }: { items: NavItem[] }) {
           const isCurrent = href === current
           return (
             <li key={href} className={desktopOnly ? "hidden lg:block" : undefined}>
-              <a
+              {/* On the home page SmoothScroll handles clicks on its own sections before Link does */}
+              <Link
                 href={href}
                 aria-current={isCurrent ? "true" : undefined}
                 className={`relative block lg:px-4 lg:py-2 rounded-full transition-colors duration-200 ${
@@ -141,7 +159,7 @@ export default function NavLinks ({ items }: { items: NavItem[] }) {
                 }`}
               >
                 {label}
-              </a>
+              </Link>
             </li>
           )
         })}
