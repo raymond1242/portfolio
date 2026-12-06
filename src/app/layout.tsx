@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 
@@ -25,6 +26,8 @@ export default function RootLayout({
         {children}
         <Footer />
         <SmoothScroll />
+        {/* Vercel Speed Insights: real-user Core Web Vitals, sent only from the Vercel deployment */}
+        <SpeedInsights />
       </body>
     </html>
   );
