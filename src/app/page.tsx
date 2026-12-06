@@ -107,14 +107,14 @@ export default function Home() {
 
           {/* Profile Image */}
           <div className="relative order-1 lg:order-2 shrink-0 animate-blurred-fade-in">
-            <div className="relative w-60 h-60 lg:w-88 lg:h-88">
+            <div className="relative w-64 h-64 lg:w-96 lg:h-96">
               {/* Image container with a soft shadow */}
               <div className="absolute inset-0 overflow-hidden rounded-full shadow-2xl shadow-neutral-900/30">
                 <Image
                   src="/images/me.webp"
                   alt="Raymond Negron"
                   fill
-                  sizes="(min-width: 1024px) 352px, 240px"
+                  sizes="(min-width: 1024px) 384px, 256px"
                   className="object-cover"
                   priority
                 />
