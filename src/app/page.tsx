@@ -3,6 +3,7 @@ import Projects from "@/components/Projects";
 import Header from "@/components/Header";
 import Experience from "@/components/Experience";
 import Education from "@/components/Education";
+import LatestPosts from "@/components/LatestPosts";
 import { FileTextIcon } from "@/components/icons";
 import Image from "next/image";
 
@@ -74,6 +75,7 @@ export default function Home() {
         </div>
       </section>
 
+      <LatestPosts />
       <Experience />
       <Education />
       <Projects />
