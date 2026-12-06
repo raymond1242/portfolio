@@ -5,7 +5,6 @@ import Header from "@/components/Header"
 import { CalendarIcon, FileTextIcon, GithubIcon, GlobalIcon, LocationIcon, ScheduleIcon, TrophyIcon } from "@/components/icons"
 import { formatPostDate, posts, type PostImage, type PostLinkKind } from "@/content/posts"
 
-// Icon and accent color of each kind of entry link
 const linkIcons: Record<PostLinkKind, { Icon: typeof GlobalIcon; color: string }> = {
   website: { Icon: GlobalIcon, color: "text-blue-500" },
   results: { Icon: TrophyIcon, color: "text-amber-500" },
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
   description: "Conferences, certifications and notes on what Raymond Negron is learning and building.",
 }
 
-// Every entry in full, newest first. There are no per-entry pages: links to an entry point at its id (/blog#slug).
+// No per-entry pages, by design: links point at /blog#slug
 export default function Blog () {
   return (
     <main className="relative overflow-x-clip bg-white">
@@ -94,14 +93,12 @@ export default function Blog () {
   )
 }
 
-// The text column is max-w-2xl (672px) from a 720px viewport up, and the section's width (100vw minus px-6) below.
-// Keep these in step with the layout above, since the images' `sizes` are computed from them.
+// The images' sizes come from these: keep them in step with max-w-2xl and px-6
 const COLUMN = 672
 const COLUMN_FROM = 720
 const GAP = 12 // gap-3
 
-// The first image at the column's full width, then the rest in one row below it. Each row item grows in proportion to
-// its aspect ratio, so portrait and landscape images end up the same height and the row fills the column exactly.
+// Row items grow by aspect ratio, so they all render at the same height
 function Gallery ({ images }: { images: PostImage[] }) {
   const [first, ...rest] = images
   const ratios = rest.map((image) => image.width / image.height)
@@ -130,8 +127,7 @@ function Gallery ({ images }: { images: PostImage[] }) {
   )
 }
 
-// Not a link: the images are only shown on the page. The edge is an inset outline rather than a border, which would
-// add 2px to every image and leave the row's heights slightly uneven.
+// Inset outline, not a border, which would make the row heights uneven
 function Photo ({ image, sizes, style }: { image: PostImage; sizes: string; style?: CSSProperties }) {
   return (
     <div style={style} className="min-w-0 overflow-hidden rounded-xl outline outline-neutral-200/70 -outline-offset-1">

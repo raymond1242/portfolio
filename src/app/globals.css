@@ -1,19 +1,12 @@
 @import "tailwindcss";
-/* Animation utilities by midudev (animate-fade-in-up, animate-delay-*, timeline-view, animate-range-*...) */
 @import "tailwind-animations";
 
-/* Tailwind v4 defaults border color to currentcolor (v3 used gray-200): always pair `border*`/`divide*` with a color class */
-
-/* Scroll reveal: the element fades in from a blur, coming into focus while it enters the viewport. Pure CSS
-   (scroll-driven animation): progress follows the scroll position and completes once the element is 25% of the way
-   through the viewport. Browsers without scroll-driven animations just play the fade once on load.
-   To change the effect, swap the animation (e.g. animate-fade-in-up rises 20px, animate-slide-up-fade rises 50px). */
+/* Scroll-driven: fully visible once the element is 25% into the viewport */
 @utility reveal {
   @apply animate-blurred-fade-in timeline-view animate-range-[cover_0%_cover_25%];
 }
 
-/* Hero name entrance: each word comes into focus from a stronger blur than animate-blurred-fade-in (5px), rising a
-   little. Played once on load, staggered per word with animate-delay-* (animate-word-in). */
+/* Hero name: a stronger blur than animate-blurred-fade-in (5px) */
 @theme {
   --animate-word-in: word-in 0.9s ease-out both;
 
@@ -23,7 +16,6 @@
   }
 }
 
-/* Respect the OS "reduce motion" setting: no entrance animations, content is shown as is */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -39,9 +31,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Smooth scrolling for in-page anchors; the offset keeps section titles clear of the floating sticky header, whose
-   bottom edge sits at ~58px on mobile and ~74px on desktop. With the sections' top padding (py-20 / lg:py-32), both
-   values leave the same gap between the header and the section heading (~86px to its label, ~114px to the h2). */
+/* Clears the sticky header, whose bottom edge sits at ~58px on mobile and ~74px on desktop */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4rem;
@@ -53,14 +43,12 @@ html {
   }
 }
 
-/* Mouse clicks on anchors get an eased scroll from SmoothScroll.tsx; with "reduce motion" anchors jump instantly */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
 
-/* Selection styling */
 ::selection {
   background-color: #171717;
   color: #ffffff;

@@ -17,20 +17,16 @@ const socials = [
 ];
 
 export default function Home() {
-  // Newest blog entry, announced at the top of the hero
   const latest = posts[0];
-  // overflow-x-clip, not overflow-x-hidden: "hidden" turns <main> into a scroll container, which disables the sticky header
+  // overflow-x-clip, not hidden: hidden makes <main> a scroll container and breaks the sticky header
   return (
     <main id="home" className="relative overflow-x-clip bg-white">
       <Header />
-      {/* Hero. Same vertical padding as the other sections, so the gap down to the latest posts matches the gaps between
-          sections. On desktop the top is a bit shorter (pt-24), since the floating header already adds space above. */}
+      {/* lg:pt-24: the floating header already adds space above */}
       <section className="relative flex px-6 lg:px-12 py-20 lg:pt-24 lg:pb-32 items-center w-full max-w-6xl mx-auto">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 w-full items-center">
-          {/* Text Content. max-w-full: on mobile the column is only as wide as its content, and the pill title, which does
-              not wrap, would otherwise widen it past the screen. */}
+          {/* max-w-full: otherwise the unwrapped pill title widens the column past the screen on mobile */}
           <div className="flex flex-col gap-6 flex-1 min-w-0 max-w-full order-2 lg:order-1">
-            {/* Announcement pill: always the newest blog entry, from posts.ts */}
             {latest && (
               <Link
                 href={`/blog#${latest.slug}`}
@@ -45,8 +41,6 @@ export default function Home() {
             <p className="text-xl lg:text-2xl text-neutral-500 font-light tracking-wide animate-fade-in-up animate-delay-100">
               Hi, I&apos;m
             </p>
-            {/* Word by word, each coming into focus from a blur. The space between the spans keeps the text intact for
-                screen readers and copy-paste. */}
             <h1 className="text-[2.75rem]/none lg:text-6xl font-semibold text-neutral-900 tracking-tight">
               <span className="inline-block animate-word-in animate-delay-200">Raymond</span>{" "}
               <span className="inline-block animate-word-in animate-delay-350">Negron</span>
@@ -64,15 +58,12 @@ export default function Home() {
               </p>
             </div>
 
-            {/* flex-wrap: if the text column gets too narrow for the buttons and the icons on one row, the icons move to the
-                next one */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-6 animate-fade-in-up animate-delay-650">
               <a
                 className="group flex items-center justify-center gap-2 px-6 py-3 whitespace-nowrap border border-transparent bg-neutral-900 hover:bg-neutral-800 text-white rounded-full transition-all duration-300 text-sm font-medium"
                 href="/cv/resume.pdf"
                 download="cv"
               >
-                {/* Nudges down on hover, like a download */}
                 <DownloadIcon className="text-base transition-transform duration-300 group-hover:translate-y-0.5 group-focus-visible:translate-y-0.5" />
                 <span>Download CV</span>
               </a>
@@ -80,15 +71,13 @@ export default function Home() {
                 className="group flex items-center justify-center px-6 py-3 whitespace-nowrap border border-neutral-200 hover:border-neutral-900 text-neutral-700 hover:text-neutral-900 rounded-full transition-all duration-300 text-sm font-medium"
                 href="#projects"
               >
-                {/* On hover the label moves 10px left and an arrow slides in after it, into the padding: the button keeps
-                    its width, so the icons beside it don't move */}
+                {/* The arrow slides into the padding, so the button keeps its width */}
                 <span className="relative transition-[translate] duration-300 group-hover:-translate-x-2.5 group-focus-visible:-translate-x-2.5">
                   View Projects
                   <ArrowRightIcon className="absolute left-full top-1/2 ml-1.5 -translate-y-1/2 -translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 transition-[opacity,translate] duration-300" />
                 </span>
               </a>
 
-              {/* Contact: icon-only links, so each has an aria-label */}
               <div className="flex items-center justify-center gap-1">
                 {socials.map(({ href, label, Icon }) => (
                   <a
@@ -105,10 +94,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Profile Image */}
           <div className="relative order-1 lg:order-2 shrink-0 animate-blurred-fade-in">
             <div className="relative w-64 h-64 lg:w-96 lg:h-96">
-              {/* Image container with a soft shadow */}
               <div className="absolute inset-0 overflow-hidden rounded-full shadow-2xl shadow-neutral-900/30">
                 <Image
                   src="/images/me.webp"
@@ -120,7 +107,6 @@ export default function Home() {
                 />
               </div>
 
-              {/* Subtle border ring */}
               <div className="absolute inset-0 rounded-full border border-neutral-100" />
             </div>
           </div>

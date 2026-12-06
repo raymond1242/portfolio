@@ -83,6 +83,10 @@ Styling is Tailwind utility classes only; there are no CSS modules or component 
 - [src/app/fonts.ts](src/app/fonts.ts) exports Roboto, Dosis and Poppins, but nothing imports them. Only Inter (from `layout.tsx`) is used.
 - `sass` is not installed, so use plain CSS or Tailwind and do not add `.scss` files.
 
+## Comments
+
+Keep code comments few and short, one line where possible. Write one only to explain an explicit decision or a non-obvious constraint, such as `overflow-x-clip, not hidden: hidden ... breaks the sticky header`. Don't write section labels ("Profile Image"), comments that restate the code, or multi-line blocks. Put background and history in this file, not in the code.
+
 ## Commits
 
 Commit messages follow Conventional Commits: `feat:`, `fix:`, `perf:`, `refactor:`, `chore:` and `docs:`, with an optional scope such as `perf(images):`. Keep unrelated changes in separate commits.

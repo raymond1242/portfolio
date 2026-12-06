@@ -1,30 +1,22 @@
-// Blog entries: conferences, certifications, talks, projects and notes. Unlike the rest of the site they don't come from
-// the CV. Every entry is shown in full on /blog (as <article id={slug}>, so /blog#slug links to it), and the 3 most
-// recent ones are listed in the "Blog" section of the home page, right after the hero, with their first image as a
-// small 4:3 thumbnail. So make the first image the one that best represents the entry.
-// To add one, add an object anywhere in the array: entries are sorted by date. Images go in a folder per entry,
-// public/images/blog/<slug>/, as WebP with a long side of about 1600px (2x the 672px text column, rounded up). On /blog
-// the first image is shown at the full width of the text, and the rest share one row below it at the same height.
+// Entries are sorted by date below. The first image is the entry's thumbnail on the home page.
 
 export type PostType = "Conference" | "Competition" | "Certification" | "Talk" | "Project" | "Note"
 
 export type PostImage = { src: string; alt: string; width: number; height: number }
 
-// External pages about the entry, shown below its text on /blog as pill buttons. Give every entry official sources that
-// back it up (the event's site, published results, a certificate's verification page), plus code or a paper when there
-// are any. `kind` picks the button's icon: website (globe), results (trophy), program (schedule), code (GitHub), paper.
+// Official sources only: the event's site, published results or a verification page
 export type PostLinkKind = "website" | "results" | "program" | "code" | "paper"
 export type PostLink = { kind: PostLinkKind; label: string; href: string }
 
 export type Post = {
-  slug: string // id of the entry on /blog: lowercase words joined by hyphens
+  slug: string
   title: string
   type: PostType
   date: string // YYYY-MM-DD
-  endDate?: string // YYYY-MM-DD, for events that last several days
+  endDate?: string
   location?: string
-  summary: string // one sentence, shown on the home page
-  body: string[] // one string per paragraph, shown on /blog
+  summary: string // one sentence, for the home page
+  body: string[] // one string per paragraph
   links?: PostLink[]
   images?: PostImage[]
 }
@@ -94,12 +86,10 @@ const entries: Post[] = [
   },
 ]
 
-// Newest first
 export const posts = [...entries].sort((a, b) => b.date.localeCompare(a.date))
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
 
-// "Nov 23, 2026", or a range such as "Oct 28 – 30, 2026" (with an en dash, like the rest of the site)
 export function formatPostDate ({ date, endDate }: Post) {
   return endDate ? dateFormat.formatRange(new Date(date), new Date(endDate)) : dateFormat.format(new Date(date))
 }

@@ -3,9 +3,6 @@ import Link from "next/link"
 import { ArrowRightIcon } from "@/components/icons"
 import { formatPostDate, posts } from "@/content/posts"
 
-// Home page section, right after the hero, with the 3 most recent blog entries. Each row shows a small thumbnail (the
-// entry's first image) and links to the full entry on /blog. It has no nav link of its own: the scrollspy counts it
-// as part of "Home", and the "Blog" link is current on /blog only.
 export default function LatestPosts () {
   const latest = posts.slice(0, 3)
   if (latest.length === 0) return null
@@ -42,10 +39,9 @@ export default function LatestPosts () {
                   </time>
                 </div>
                 <h3 className="text-lg font-bold text-neutral-900">{post.title}</h3>
-                {/* Two lines at most on mobile, where the thumbnail narrows the text */}
                 <p className="text-neutral-500 font-light max-sm:line-clamp-2">{post.summary}</p>
               </div>
-              {/* max-sm:hidden, not hidden: the icon's own inline-block class would override a plain `hidden` */}
+              {/* max-sm:hidden: the icon's inline-block overrides a plain hidden */}
               <ArrowRightIcon className="max-sm:hidden shrink-0 text-neutral-300 group-hover:text-neutral-900 group-hover:translate-x-1 transition-all duration-200" />
             </Link>
           )

@@ -19,14 +19,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // data-scroll-behavior: Next drops `scroll-behavior: smooth` while it changes pages (/ ↔ /blog), so a page change
-    // lands at once instead of gliding down the new page. In-page anchors stay smooth.
+    // data-scroll-behavior: page changes land at once instead of smooth-scrolling
     <html lang="en" data-scroll-behavior="smooth">
       <body className={`${inter.className} min-h-screen`}>
         {children}
         <Footer />
         <SmoothScroll />
-        {/* Vercel Speed Insights: real-user Core Web Vitals, sent only from the Vercel deployment */}
         <SpeedInsights />
       </body>
     </html>

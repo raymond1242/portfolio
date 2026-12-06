@@ -61,8 +61,7 @@ export default function Skills () {
                     alt={skill.name}
                     width={40}
                     height={40}
-                    // Explicit w-10/h-10: Tailwind's preflight sets img { height: auto }, which otherwise resizes
-                    // non-square icons (e.g. AWS 160x96 rendered 40x24) and triggers next/image's aspect-ratio warning
+                    // w-10 h-10: preflight's img { height: auto } would shrink non-square icons
                     className="w-10 h-10 object-contain"
                   />
                   <span className="text-neutral-700 font-medium">{skill.name}</span>

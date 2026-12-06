@@ -59,7 +59,7 @@ export default function Experience () {
         <h2 className="text-4xl lg:text-5xl font-bold text-neutral-900">Where I&apos;ve worked</h2>
       </div>
 
-      {/* Flex instead of grid so an incomplete last row stays centered; card width = 1/2 (md) or 1/3 (lg) minus the gaps */}
+      {/* Flex, not grid, so an incomplete last row stays centered */}
       <div className="flex flex-wrap justify-center gap-6">
         {experiences.map((experience) => (
           <div
