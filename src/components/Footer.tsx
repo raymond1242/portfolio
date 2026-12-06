@@ -1,4 +1,5 @@
 import { LinkedinIcon, GithubIcon, XIcon } from '@/components/icons';
+import { contact } from '@/content/contact';
 
 export default function Footer() {
   return (
@@ -11,7 +12,7 @@ export default function Footer() {
 
         <div className="flex gap-4">
           <a
-            href="https://www.linkedin.com/in/raymond-negron-valqui-49b657199"
+            href={contact.linkedin}
             target="_blank"
             className="p-2 text-neutral-400 hover:text-neutral-900 transition-colors duration-200"
             aria-label="LinkedIn"
@@ -19,7 +20,7 @@ export default function Footer() {
             <LinkedinIcon className="text-3xl" />
           </a>
           <a
-            href="https://github.com/raymond1242"
+            href={contact.github}
             target="_blank"
             className="p-2 text-neutral-400 hover:text-neutral-900 transition-colors duration-200"
             aria-label="GitHub"
@@ -27,7 +28,7 @@ export default function Footer() {
             <GithubIcon className="text-3xl" />
           </a>
           <a
-            href="https://twitter.com/NegronValq49114"
+            href={contact.x}
             target="_blank"
             className="p-2 text-neutral-400 hover:text-neutral-900 transition-colors duration-200"
             aria-label="Twitter"
