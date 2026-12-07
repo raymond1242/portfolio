@@ -4,6 +4,7 @@ import Image from "next/image"
 import Header from "@/components/Header"
 import { CalendarIcon, FileTextIcon, GithubIcon, GlobalIcon, LocationIcon, ScheduleIcon, TrophyIcon } from "@/components/icons"
 import { formatPostDate, posts, type PostImage, type PostLinkKind } from "@/content/posts"
+import { baseOpenGraph, site } from "@/content/site"
 
 const linkIcons: Record<PostLinkKind, { Icon: typeof GlobalIcon; color: string }> = {
   website: { Icon: GlobalIcon, color: "text-blue-500" },
@@ -13,9 +14,13 @@ const linkIcons: Record<PostLinkKind, { Icon: typeof GlobalIcon; color: string }
   paper: { Icon: FileTextIcon, color: "text-red-500" },
 }
 
+const description = "Conferences, certifications and notes on what Raymond Negron is learning and building."
+
 export const metadata: Metadata = {
-  title: "Blog | Raymond Negron",
-  description: "Conferences, certifications and notes on what Raymond Negron is learning and building.",
+  title: "Blog",
+  description,
+  alternates: { canonical: "/blog" },
+  openGraph: { ...baseOpenGraph, title: `Blog | ${site.name}`, description, url: "/blog" },
 }
 
 // No per-entry pages, by design: links point at /blog#slug

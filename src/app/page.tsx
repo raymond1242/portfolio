@@ -7,8 +7,25 @@ import LatestPosts from "@/components/LatestPosts";
 import { ArrowRightIcon, DownloadIcon, GithubIcon, LinkedinIcon, MailIcon } from "@/components/icons";
 import { contact } from "@/content/contact";
 import { posts } from "@/content/posts";
+import { site } from "@/content/site";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.title,
+  description: site.description,
+  url: site.url,
+  image: `${site.url}/images/me.webp`,
+  sameAs: [contact.linkedin, contact.github, contact.x],
+};
 
 const socials = [
   { href: contact.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
@@ -21,6 +38,10 @@ export default function Home() {
   // overflow-x-clip, not hidden: hidden makes <main> a scroll container and breaks the sticky header
   return (
     <main id="home" className="relative overflow-x-clip bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+      />
       <Header />
       {/* lg:pt-24: the floating header already adds space above */}
       <section className="relative flex px-6 lg:px-12 py-20 lg:pt-24 lg:pb-32 items-center w-full max-w-6xl mx-auto">
