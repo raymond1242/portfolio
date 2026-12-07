@@ -2,7 +2,7 @@ const title = "Software Engineer"
 const summary = "5+ years in backend development, cloud-native solutions, and data engineering: Python, AWS, Snowflake, and AI agents."
 
 export const site = {
-  url: "https://raymond-portfolio.vercel.app",
+  url: "https://raymondnegron.dev",
   name: "Raymond Negron",
   title,
   summary,
